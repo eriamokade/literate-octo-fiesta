@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+<title>Maison Soleil | Booking confirmation</title>
+<style>
+  @font-face{
+    font-family:'Fraunces';
+    src:url('./assets/fonts/fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf') format('truetype');
+    font-weight:400; font-style:normal;
+  }
+  @font-face{
+    font-family:'Fraunces';
+    src:url('./assets/fonts/fraunces/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf') format('truetype');
+    font-weight:400; font-style:italic;
+  }
+  @font-face{
+    font-family:'DM Sans';
+    src:url('./assets/fonts/dm-sans/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight:400 700; font-style:normal;
+  }
+  @font-face{
+    font-family:'DM Mono';
+    src:url('./assets/fonts/dm-mono/DMMono-Regular.ttf') format('truetype');
+    font-weight:400; font-style:normal;
+  }
+  @font-face{
+    font-family:'DM Mono';
+    src:url('./assets/fonts/dm-mono/DMMono-Medium.ttf') format('truetype');
+    font-weight:500; font-style:normal;
+  }
+
+  :root{
+    --neutral-900:hsl(33, 15%, 15%);
+    --neutral-800:hsl(33, 22%, 20%);
+    --neutral-700:hsl(32, 20%, 29%);
+    --neutral-600:hsl(33, 17%, 41%);
+    --neutral-400:hsl(36, 22%, 86%);
+    --neutral-200:hsl(30, 24%, 93%);
+    --neutral-100:hsl(35, 60%, 96%);
+    --neutral-50:hsl(40, 60%, 98%);
+    --neutral-0:hsl(0, 0%, 100%);
+
+    --sun-500:hsl(42, 83%, 58%);
+    --sun-300:hsl(44, 84%, 75%);
+    --sun-200:hsl(45, 100%, 74%);
+    --sun-50:hsl(41, 100%, 93%);
+
+    --terracotta-700:hsl(15, 69%, 37%);
+    --terracotta-600:hsl(15, 74%, 41%);
+    --terracotta-500:hsl(18, 62%, 47%);
+    --terracotta-400:hsl(22, 72%, 56%);
+
+    --blue-500:hsl(230, 49%, 56%);
+    --rose-500:hsl(340, 48%, 52%);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'DM Sans', sans-serif;
+    background:var(--neutral-200);
+    color:var(--neutral-900);
+    display:flex;
+    min-height:100vh;
+  }
+  .mono{font-family:'DM Mono', monospace;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:240px;
+    background:var(--neutral-50);
+    padding:32px 24px;
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+  }
+  .logo img{height:34px; display:block;}
+
+  nav{display:flex; flex-direction:column; gap:2px;}
+  nav a{
+    text-decoration:none;
+    color:var(--neutral-600);
+    font-size:14px;
+    font-weight:500;
+    padding:11px 14px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    transition:background .15s ease;
+  }
+  nav a:hover{background:var(--neutral-100);}
+  nav a.active{background:var(--neutral-0); color:var(--neutral-900); box-shadow:0 1px 2px rgba(43,38,32,0.06);}
+  nav a .count{
+    font-family:'DM Mono', monospace;
+    font-size:11px;
+    background:var(--terracotta-500);
+    color:#fff;
+    width:18px; height:18px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .weather-widget{
+    margin-top:auto;
+    background:var(--neutral-900);
+    border-radius:18px;
+    padding:18px;
+    color:#fff;
+  }
+  .weather-widget .top-label{font-size:10px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.6; margin-bottom:12px;}
+  .weather-row{display:flex; align-items:center; gap:12px;}
+  .weather-row img{width:40px; height:40px; flex-shrink:0;}
+  .weather-temp{font-family:'Fraunces', serif; font-size:24px; line-height:1;}
+  .weather-desc{font-size:11.5px; opacity:0.65; margin-top:4px;}
+
+  .sidebar-footer{
+    font-size:10.5px;
+    color:var(--neutral-600);
+    line-height:1.6;
+  }
+
+  /* ---------- Main ---------- */
+  .main{flex:1; padding:44px 56px; max-width:1200px;}
+  .topbar{
+    display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:40px;
+  }
+  .breadcrumb{font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--neutral-600); margin-bottom:10px; font-weight:500;}
+  .breadcrumb .status{color:var(--terracotta-600); font-weight:700;}
+  h1{font-family:'Fraunces', serif; font-weight:400; font-size:38px;}
+  h1 em{font-style:italic; color:var(--terracotta-600);}
+
+  .top-actions{display:flex; gap:10px;}
+  .btn{
+    border:none; border-radius:999px; font-size:13px; font-weight:600;
+    padding:12px 20px; cursor:pointer; font-family:'DM Sans', sans-serif;
+  }
+  .btn.ghost{background:var(--neutral-0); color:var(--neutral-900); border:1px solid var(--neutral-400);}
+  .btn.ghost:hover{background:var(--neutral-100);}
+  .btn.dark{background:var(--neutral-900); color:#fff;}
+  .btn.dark:hover{background:var(--neutral-800);}
+
+  /* ---------- Ticket + Host cards ---------- */
+  .hero-row{
+    position:relative;
+    height:300px;
+    margin-bottom:44px;
+    max-width:640px;
+  }
+  .ticket{
+    position:absolute; left:0; top:24px;
+    width:350px;
+    background:var(--neutral-0);
+    border-radius:22px;
+    box-shadow:0 24px 48px rgba(80,50,20,0.14);
+    padding:26px;
+    z-index:2;
+  }
+  .ticket .receipt-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:18px;}
+  .ticket .receipt-head .label{font-size:11px; font-weight:600; color:var(--neutral-600); text-transform:uppercase; letter-spacing:0.04em;}
+  .ticket .receipt-head .num{font-size:11px; color:var(--neutral-600);}
+  .dates{display:flex; justify-content:space-between; padding-bottom:18px; margin-bottom:18px; border-bottom:1px dashed var(--neutral-400); position:relative;}
+  .dates::before, .dates::after{
+    content:""; position:absolute; bottom:-9px; width:18px; height:18px; background:var(--neutral-200); border-radius:50%;
+  }
+  .dates::before{left:-27px;}
+  .dates::after{right:-27px;}
+  .date-block .k{font-size:10px; color:var(--neutral-600); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;}
+  .date-block .d{font-family:'Fraunces', serif; font-size:22px;}
+  .date-block .m{font-size:11px; color:var(--neutral-600); margin-top:2px;}
+  .date-block:last-child{text-align:right;}
+  .price-lines{font-size:12.5px; color:var(--neutral-700); display:flex; flex-direction:column; gap:7px; margin-bottom:16px;}
+  .price-lines div{display:flex; justify-content:space-between;}
+  .price-lines .amt{font-family:'DM Mono', monospace;}
+  .total{display:flex; justify-content:space-between; align-items:baseline; font-weight:700; padding-top:14px; border-top:1px solid var(--neutral-400); margin-bottom:18px;}
+  .total .label{font-family:'DM Sans'; font-size:13px;}
+  .total .amt{font-family:'Fraunces', serif; font-size:20px;}
+  .paid-tag{font-size:10.5px; color:var(--neutral-600); margin-bottom:14px;}
+  .barcode{width:100%; height:32px; object-fit:contain; display:block;}
+
+  .host-card{
+    position:absolute; right:0; top:0;
+    width:270px; height:300px;
+    background:linear-gradient(160deg, var(--terracotta-500), var(--terracotta-700));
+    border-radius:22px;
+    box-shadow:0 24px 48px rgba(80,50,20,0.2);
+    padding:24px;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    z-index:1;
+    overflow:hidden;
+  }
+  .host-card .sun-deco{
+    position:absolute; top:-40px; right:-40px; width:150px; height:150px; opacity:0.5;
+  }
+  .host-card .note-label{font-size:11px; opacity:0.8; margin-bottom:6px; position:relative;}
+  .host-card h2{font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:26px; margin-bottom:12px; position:relative;}
+  .host-card p{font-size:12.5px; line-height:1.55; opacity:0.94; position:relative;}
+  .host-card .host-name{font-size:11px; font-weight:700; margin-top:16px; text-transform:uppercase; letter-spacing:0.04em; position:relative;}
+
+  /* ---------- Info cards ---------- */
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+    max-width:860px;
+  }
+  .info-card{
+    background:var(--neutral-0);
+    border-radius:20px;
+    padding:22px;
+    border:1px solid var(--neutral-400);
+  }
+  .info-card .head{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+  .info-icon{
+    width:36px; height:36px; border-radius:10px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .info-icon.arrival{background:var(--terracotta-500);}
+  .info-icon.wifi{background:var(--blue-500);}
+  .info-icon.breakfast{background:var(--rose-500);}
+  .info-icon img{width:18px; height:18px;}
+  .info-card .tag{font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--neutral-600); font-weight:600;}
+  .info-card .num{margin-left:auto; font-family:'DM Mono'; font-size:11px; color:var(--neutral-600);}
+  .info-card h3{font-family:'Fraunces', serif; font-weight:400; font-size:17px; margin-bottom:4px;}
+  .info-card .sub{font-size:11px; color:var(--neutral-600); margin-bottom:12px;}
+  .info-card p{font-size:12.5px; color:var(--neutral-700); line-height:1.55;}
+
+  .wifi-row{display:flex; justify-content:space-between; font-size:12px; padding:6px 0; border-bottom:1px solid var(--neutral-200);}
+  .wifi-row:last-of-type{border-bottom:none;}
+  .wifi-row span:first-child{color:var(--neutral-600);}
+  .wifi-row span:last-child{font-family:'DM Mono'; font-weight:500;}
+  .copy-btn{
+    margin-top:12px; width:100%; padding:9px; border-radius:10px; border:1px solid var(--neutral-400);
+    background:var(--neutral-50); font-size:11.5px; font-weight:600; cursor:pointer; font-family:'DM Sans';
+  }
+  .copy-btn:hover{background:var(--neutral-100);}
+
+  @media(max-width:900px){
+    body{flex-direction:column;}
+    .sidebar{width:100%; flex-direction:row; align-items:center; padding:20px;}
+    .weather-widget{display:none;}
+    .sidebar-footer{display:none;}
+    nav{flex-direction:row; gap:4px;}
+    .main{padding:28px 20px;}
+    .hero-row{height:auto;}
+    .ticket, .host-card{position:static; width:100%; margin-bottom:16px;}
+    .info-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="./assets/images/logo.svg" alt="Maison Soleil">
+    </div>
+    <nav>
+      <a class="active">Your stay <span class="count">1</span></a>
+      <a>The house</a>
+      <a>Around town</a>
+      <a>Breakfast</a>
+      <a>Messages</a>
+    </nav>
+    <div class="weather-widget">
+      <div class="top-label">Today in Cassis</div>
+      <div class="weather-row">
+        <img src="./assets/images/icon-weather.svg" alt="">
+        <div>
+          <div class="weather-temp">27&deg;</div>
+          <div class="weather-desc">Sunny &middot; light breeze</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      Est. 1987<br>
+      Maison Soleil &middot; 12 Rue des Oliviers &middot; Cassis<br>
+      &copy; 2026 Maison Soleil
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="breadcrumb">Booking &middot; <span class="status">Confirmed</span></div>
+        <h1>Bienvenue, <em>Lucia</em>.</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost">Print receipt</button>
+        <button class="btn dark">Add to calendar</button>
+      </div>
+    </div>
+
+    <div class="hero-row">
+      <div class="ticket">
+        <div class="receipt-head">
+          <span class="label">Receipt</span>
+          <span class="num mono">&#8470; MS-2026 &middot; 0421-AH</span>
+        </div>
+        <div class="dates">
+          <div class="date-block">
+            <div class="k">Check in</div>
+            <div class="d">25 Apr</div>
+            <div class="m">Saturday &middot; 15:00</div>
+          </div>
+          <div class="date-block">
+            <div class="k">Check out</div>
+            <div class="d">29 Apr</div>
+            <div class="m">Wednesday &middot; 11:00</div>
+          </div>
+        </div>
+        <div class="price-lines">
+          <div><span>Room &middot; La Garrigue &middot; 4 nights</span><span class="amt">&euro; 620.00</span></div>
+          <div><span>Breakfast &middot; 2 guests</span><span class="amt">&euro; 96.00</span></div>
+          <div><span>Tourist tax</span><span class="amt">&euro; 14.40</span></div>
+        </div>
+        <div class="total"><span class="label">Total paid</span><span class="amt">&euro; 730.40</span></div>
+        <div class="paid-tag">Paid &middot; Wise &middot; GBP</div>
+        <img class="barcode" src="./assets/images/icon-barcode.svg" alt="Booking barcode">
+      </div>
+
+      <div class="host-card">
+        <img class="sun-deco" src="./assets/images/illustration-sun.svg" alt="">
+        <div>
+          <div class="note-label">Welcome</div>
+          <h2>A note from your host, Margaux.</h2>
+          <p>We're so glad you're coming. The shutters will be open, the lemonade cold, and the cat &mdash; Poivre &mdash; pretending not to notice you.</p>
+        </div>
+        <div class="host-name">Room &middot; La Garrigue</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="head">
+          <div class="info-icon arrival"><img src="./assets/images/icon-key.svg" alt=""></div>
+          <span class="tag">Arrival</span>
+          <span class="num">01</span>
+        </div>
+        <h3>Check-in from 15:00</h3>
+        <div class="sub">Sat, 25 April</div>
+        <p>Ring the brass bell by the blue door. If we're at the market, the key is in the terracotta pot by the olive tree.</p>
+      </div>
+
+      <div class="info-card">
+        <div class="head">
+          <div class="info-icon wifi"><img src="./assets/images/icon-wifi.svg" alt=""></div>
+          <span class="tag">Wifi</span>
+          <span class="num">02</span>
+        </div>
+        <h3>Le Soleil &middot; Guest</h3>
+        <div class="sub">Password below</div>
+        <div class="wifi-row"><span>Network</span><span>Le Soleil &middot; Guest</span></div>
+        <div class="wifi-row"><span>Password</span><span>soleil-2026</span></div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('soleil-2026'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy password', 1500)">Copy password</button>
+      </div>
+
+      <div class="info-card">
+        <div class="head">
+          <div class="info-icon breakfast"><img src="./assets/images/icon-breakfast.svg" alt=""></div>
+          <span class="tag">Breakfast</span>
+          <span class="num">03</span>
+        </div>
+        <h3>Served 8 &ndash; 10:30</h3>
+        <div class="sub">On the terrace</div>
+        <p>Fresh figs, Marseille honey, pain au levain, and espresso. Gluten-free option? Leave a note the night before.</p>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
